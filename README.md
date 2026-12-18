@@ -45,7 +45,7 @@ A fully automated pipeline that **builds, tests and deploys** an application to 
 
 ## Architecture
 
-![CI/CD Pipeline Architecture](docs/architecture.svg)
+![CI/CD Pipeline Architecture](architecture.png)
 
 **Flow:** a push to GitHub triggers the workflow. The CI job builds the Docker image and runs the tests inside a container. If tests pass (and the branch is `main`), the CD job connects to EC2 over SSH using GitHub Secrets, restarts the app with Docker Compose, then calls `/health` to confirm the release is live. If tests fail, the pipeline stops and nothing is deployed.
 
