@@ -173,15 +173,6 @@ on:
   pull_request:
     branches: [main]
 
-# Cancel an older run when a newer commit arrives on the same branch
-concurrency:
-  group: ci-cd-${{ github.ref }}
-  cancel-in-progress: true
-
-# Least-privilege token permissions
-permissions:
-  contents: read
-
 jobs:
   test:
     name: Build and Test
